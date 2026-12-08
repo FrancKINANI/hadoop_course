@@ -109,4 +109,7 @@ ISMAGI, 2026–2027), des scripts du projet et des réponses du TP04.*
 
 ---
 
-> [← Précédent](12-glossaire.md) · [Sommaire](../README.md)
+C'est ici que s'arrête la **partie 1**. Les concepts sont posés ; la suite du
+cours montre comment ils se mettent en œuvre aujourd'hui, sans cluster Hadoop.
+
+> [← Précédent](12-glossaire.md) · [Sommaire](../README.md) · [Suite →](14-de-hadoop-au-modern.md)

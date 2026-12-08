@@ -1,12 +1,21 @@
-# Cours Big Data — Hadoop et MongoDB
+# Cours Big Data — de Hadoop aux architectures modernes
 
-Cours complet basé sur les TP01 à TP04 : journaux HTTP de la NASA, stockage
-HDFS, calcul MapReduce, orchestration YARN, Hadoop Streaming et interrogation
-MongoDB. Chaque chapitre est autonome mais suit l'ordre du parcours.
+Cours complet en deux parties, basé sur les TP01 à TP04 : journaux HTTP de la
+NASA, stockage HDFS, calcul MapReduce, orchestration YARN, Hadoop Streaming et
+interrogation MongoDB.
+
+- **Partie 1 (chapitres 01–13)** : les concepts, à travers Hadoop, tels qu'ils
+  ont été pratiqués dans les TP. C'est la base : blocs, réplication, shuffle,
+  clé/valeur, tolérance aux pannes.
+- **Partie 2 (chapitres 14–22)** : ce qui se fait réellement en production
+  aujourd'hui — Spark, Parquet et stockage objet, lakehouse (Iceberg/Delta),
+  entrepôts cloud, Airflow/dbt, Kafka et Flink, architecture et gouvernance.
+
+Chaque chapitre est autonome mais suit l'ordre du parcours.
 
 [![Pipeline Hadoop : NASA, HDFS, MapReduce, YARN et MongoDB](schemas/pipeline-hadoop.png)](schemas/pipeline-hadoop.svg)
 
-## Sommaire
+## Partie 1 — Concepts et pratique avec Hadoop
 
 | # | Chapitre | Contenu | TP |
 |---|---|---|---|
@@ -24,12 +33,30 @@ MongoDB. Chaque chapitre est autonome mais suit l'ordre du parcours.
 | 12 | [Glossaire](cours/12-glossaire.md) | définitions Hadoop, HDFS, MapReduce, YARN, MongoDB | tous |
 | 13 | [Questions de révision](cours/13-questions-revision.md) | questions corrigées et points à retenir | tous |
 
+## Partie 2 — Les solutions modernes
+
+| # | Chapitre | Contenu |
+|---|---|---|
+| 14 | [De Hadoop à la stack moderne](cours/14-de-hadoop-au-modern.md) | ce qui a changé, cinq douleurs de Hadoop, **tableau de correspondance** outil par outil |
+| 15 | [Spark : le successeur de MapReduce](cours/15-spark.md) | driver/executors, DAG, lazy, shuffle, AQE, le TP02 en PySpark |
+| 16 | [Stockage objet et formats colonnes](cours/16-stockage-et-parquet.md) | S3, Parquet, partitionnement — **mesures réelles** sur le jeu NASA (205 Mo → 5,6 Mo, 22 ms) |
+| 17 | [Lakehouse : Iceberg, Delta, Hudi](cours/17-lakehouse.md) | ACID sur un lac, snapshots, `MERGE`, time travel, `OPTIMIZE` |
+| 18 | [Entrepôts cloud et moteurs](cours/18-entrepots-cloud.md) | BigQuery, Snowflake, Databricks, Trino, DuckDB ; facturation au scan vs au calcul ; ELT |
+| 19 | [Orchestration et qualité](cours/19-orchestration.md) | Airflow, Dagster, dbt, idempotence, tests de données |
+| 20 | [Streaming : Kafka, Spark, Flink](cours/20-streaming.md) | partitions et offsets, watermark, exactly-once, CDC |
+| 21 | [Architecture de production](cours/21-architecture-production.md) | couches, gouvernance, RGPD, FinOps, SLO, migration d'un cluster Hadoop |
+| 22 | [Choisir et continuer](cours/22-choisir-et-continuer.md) | arbre de décision, parcours d'apprentissage, glossaire moderne, révisions |
+
 ## Comment utiliser ce cours
 
-- Lire les chapitres **dans l'ordre** pour suivre le fil rouge des TP.
+- Lire la **partie 1 dans l'ordre** : elle construit les concepts sur un cas
+  réel et vérifiable.
+- Puis la **partie 2**, qui reprend le même jeu de données à chaque chapitre :
+  la comparaison avec les TP est directe (mêmes chiffres attendus).
 - Chaque chapitre commence par un rappel et se termine par « À retenir ».
-- Les commandes sont celles réellement utilisées dans l'environnement Docker
-  du projet (Hadoop 3.5.0 et MongoDB 8.0).
+- Les commandes de la partie 1 sont celles réellement utilisées dans
+  l'environnement Docker du projet (Hadoop 3.5.0 et MongoDB 8.0) ; celles de la
+  partie 2 sont des exemples de production, exécutables hors du projet.
 - Les schémas sont dans [`schemas/`](schemas/) ; chaque image du cours est
   cliquable vers sa version SVG.
 
@@ -40,7 +67,10 @@ README.md                  ce sommaire
 cours/                     le cours découpé en chapitres
   01-introduction.md
   ...
-  13-questions-revision.md
+  13-questions-revision.md   fin de la partie 1
+  14-de-hadoop-au-modern.md  début de la partie 2
+  ...
+  22-choisir-et-continuer.md
 schemas/                   les schémas PNG et SVG
 ```
 
@@ -57,4 +87,5 @@ Interfaces : NameNode <http://localhost:9870>, ResourceManager
 ## Source
 
 Cours rédigé à partir des énoncés TP01–TP04 (Pr AISSA Mohamed Khalil, ISMAGI,
-2026–2027), des scripts du projet et des réponses du TP04.
+2026–2027), des scripts du projet et des réponses du TP04. La partie 2 compare
+ces acquis aux outils utilisés en production aujourd'hui.
